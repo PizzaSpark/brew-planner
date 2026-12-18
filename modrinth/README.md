@@ -19,7 +19,7 @@ This is the "Versions" page: one upload per release.
 | Version title | `Brew Planner 0.1.0` |
 | Release channel | Beta (first release; switch to Release once people have tried it) |
 | Loaders | Fabric |
-| Game versions | 26.4.1 |
+| Game versions | 26.4, 26.4.1 |
 | Changelog | paste [`versions/0.1.0.md`](versions/0.1.0.md) |
 | Dependencies | **Fabric API**: required. **Mod Menu**: optional |
 
