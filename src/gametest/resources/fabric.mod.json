@@ -1,0 +1,10 @@
+{
+	"schemaVersion": 1,
+	"id": "brew-planner-test",
+	"version": "1.0.0",
+	"name": "Brew Planner game tests",
+	"environment": "*",
+	"entrypoints": {
+		"fabric-client-gametest": ["dev.brewplanner.test.BrewPlannerGameTest"]
+	}
+}

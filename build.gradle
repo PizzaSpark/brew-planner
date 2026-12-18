@@ -1,0 +1,84 @@
+plugins {
+	id 'net.fabricmc.fabric-loom' version "${loom_version}"
+}
+
+version = project.mod_version
+group = project.maven_group
+
+base {
+	archivesName = project.archives_base_name
+}
+
+repositories {
+	maven {
+		name = "Terraformers"
+		url = "https://maven.terraformersmc.com/releases/"
+	}
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+
+	// Mod Menu: compiled against, never required. Present in dev runs and game tests.
+	compileOnly "com.terraformersmc:modmenu:${project.modmenu_version}"
+	localRuntime "com.terraformersmc:modmenu:${project.modmenu_version}"
+
+	testImplementation "org.junit.jupiter:junit-jupiter:5.11.4"
+	testRuntimeOnly "org.junit.platform:junit-platform-launcher"
+}
+
+test {
+	useJUnitPlatform()
+}
+
+processResources {
+	def version = project.version
+	inputs.property "version", version
+	filesMatching("fabric.mod.json") {
+		expand "version": version
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.release = 25
+}
+
+java {
+	sourceCompatibility = JavaVersion.VERSION_25
+	targetCompatibility = JavaVersion.VERSION_25
+}
+
+// Client game tests: `gradlew runClientGameTest` launches the game, builds a world,
+// drives the planner and the brewing stand guide, and saves screenshots.
+fabricApi {
+	configureTests {
+		createSourceSet = true
+		modId = "brew-planner-test"
+		enableGameTests = false
+		enableClientGameTests = true
+	}
+}
+
+// Gallery mode (BREWPLANNER_GALLERY=1): start the test game big instead of resizing it later.
+loom {
+	runs.configureEach {
+		if (name == "clientGameTest" && System.getenv("BREWPLANNER_GALLERY") != null) {
+			programArgs "--width", "1280", "--height", "720"
+		}
+	}
+}
+
+// .\build.ps1 export: builds, then copies the release jar to <workspace>/exports/<mod id>/<mod id>-<version>+mc<minecraft>.jar.
+// The workspace is the first folder above this one that holds .tools; outside our workspace it goes to build/exports.
+tasks.register("export", Copy) {
+	group = "build"
+	description = "Copies the release jar to the workspace exports folder"
+	dependsOn tasks.named("build")
+	from(tasks.named("jar"))
+	def workspace = rootProject.projectDir.parentFile
+	while (workspace != null && !new File(workspace, ".tools").isDirectory()) workspace = workspace.parentFile
+	into(workspace != null ? new File(workspace, "exports/${project.archives_base_name}") : layout.buildDirectory.dir("exports").get().asFile)
+	rename { "${project.archives_base_name}-${project.mod_version}+mc${project.minecraft_version}.jar" }
+}

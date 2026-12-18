@@ -1,0 +1,43 @@
+{
+	"schemaVersion": 1,
+	"id": "brew-planner",
+	"version": "${version}",
+	"name": "Brew Planner",
+	"description": "Plan any potion: the chain of brews, every ingredient you need and what you're missing, with a step-by-step guide beside the brewing stand.",
+	"authors": [
+		"PizzaSpark"
+	],
+	"contact": {
+		"homepage": "https://github.com/PizzaSpark/brew-planner",
+		"sources": "https://github.com/PizzaSpark/brew-planner",
+		"issues": "https://github.com/PizzaSpark/brew-planner/issues"
+	},
+	"license": "MIT",
+	"icon": "assets/brew-planner/icon.png",
+	"environment": "client",
+	"entrypoints": {
+		"client": [
+			"dev.brewplanner.BrewPlannerClient"
+		],
+		"modmenu": [
+			"dev.brewplanner.compat.ModMenuIntegration"
+		]
+	},
+	"mixins": [
+		"brew-planner.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4",
+		"java": ">=25",
+		"fabric-api": "*"
+	},
+	"suggests": {
+		"modmenu": "*"
+	},
+	"custom": {
+		"modmenu": {
+			"update_checker": false
+		}
+	}
+}
