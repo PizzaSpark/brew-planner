@@ -1,0 +1,88 @@
+{
+  "slug": "brew-planner",
+  "title": "Brew Planner",
+  "summary": "Plan any potion and get guided through it at the brewing stand.",
+  "categories": [
+    "utility"
+  ],
+  "additional_categories": [
+    "magic"
+  ],
+  "license": "MIT",
+  "client_side": "required",
+  "server_side": "unsupported",
+  "environment": "client_only",
+  "source_url": "https://github.com/PizzaSpark/brew-planner",
+  "issues_url": "https://github.com/PizzaSpark/brew-planner/issues",
+  "icon": {
+    "file": "src/main/resources/assets/brew-planner/icon.png",
+    "upload": true
+  },
+  "release": {
+    "channel": "beta",
+    "loaders": [
+      "fabric"
+    ],
+    "dependencies": {
+      "fabric-api": "required",
+      "modmenu": "optional"
+    }
+  },
+  "disclosures": {
+    "ai_content": [
+      "code"
+    ]
+  },
+  "gallery": [
+    {
+      "file": "gallery/1-planner.png",
+      "title": "Planner",
+      "description": "Pick any potion and see every brew in the chain, plus everything it takes."
+    },
+    {
+      "file": "gallery/2-search.png",
+      "title": "Search",
+      "description": "Type to find a potion; drinkable, splash and lingering each have a tab."
+    },
+    {
+      "file": "gallery/3-stand-guide.png",
+      "title": "Brewing stand guide",
+      "description": "Says what goes in next and outlines the stacks to use."
+    },
+    {
+      "file": "gallery/4-brewing.png",
+      "title": "Keeps up by itself",
+      "description": "Reads the bottles in the stand, so it always knows the next step."
+    },
+    {
+      "file": "gallery/5-take-out.png",
+      "title": "Done",
+      "description": "Every step checked off; take the potions out."
+    },
+    {
+      "file": "gallery/6-chest-roles.png",
+      "title": "Chest roles",
+      "description": "Mark chests for ingredients, bottles, fuel or finished potions."
+    },
+    {
+      "file": "gallery/7-from-chests.png",
+      "title": "Ingredients from nearby chests",
+      "description": "With automation on, it counts what's in chests within reach."
+    },
+    {
+      "file": "gallery/8-do-it-for-me.png",
+      "title": "Do it for me",
+      "description": "Automation fetches from the marked chests, runs the stand and stores the potions."
+    },
+    {
+      "file": "gallery/9-settings.png",
+      "title": "Settings",
+      "description": "Guide, highlights, default bottles, sounds and automation (off by default)."
+    },
+    {
+      "file": "gallery/10-mod-menu.png",
+      "title": "Mod Menu",
+      "description": "Configure it from Mod Menu."
+    }
+  ]
+}
