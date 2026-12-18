@@ -19,7 +19,7 @@
     "upload": true
   },
   "release": {
-    "channel": "beta",
+    "channel": "release",
     "loaders": [
       "fabric"
     ],
